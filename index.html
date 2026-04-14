@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>Julio Ramirez Sanchez | Community Advocate</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --midnight: #0a192f;
+            --gold: #d4af37;
+            --bg-light: #F8F9FA;
+            --white: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #4a4a4a;
+            --shadow-sm: 0 4px 6px rgba(10, 25, 47, 0.05);
+            --shadow-lg: 0 10px 30px rgba(10, 25, 47, 0.1);
+        }
+
+        body { background-color: var(--bg-light); color: var(--text-main); font-family: 'Inter', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; }
+
+        nav { background-color: var(--midnight); padding: 20px 5%; display: flex; justify-content: center; gap: 30px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); flex-wrap: wrap; }
+        nav a { color: #ccd6f6; text-decoration: none; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; font-weight: 600; transition: all 0.3s ease; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+        nav a:hover, nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+        header { text-align: center; padding: 100px 20px 60px; background: linear-gradient(180deg, #ffffff 0%, var(--bg-light) 100%); }
+        .logo-text { font-family: 'Inter', sans-serif; color: var(--gold); letter-spacing: 4px; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 20px; font-weight: 700; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--midnight); margin: 0 0 10px; letter-spacing: -0.5px; }
+        .header-degree { font-size: 1.1rem; color: var(--midnight); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .subtitle { font-size: 1.1rem; color: var(--text-muted); letter-spacing: 1px; margin: 0; font-weight: 400; }
+
+        .header-actions { margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .action-btn-primary { background: var(--midnight); color: var(--white); padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background 0.3s; border: 2px solid var(--midnight); }
+        .action-btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--midnight); }
+        .action-btn-secondary { background: transparent; color: var(--midnight); padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; border: 2px solid var(--midnight); }
+        .action-btn-secondary:hover { background: var(--midnight); color: var(--white); }
+
+        .story-box { max-width: 800px; margin: 0 auto 60px; background-color: var(--white); padding: 50px; border-radius: 12px; border-top: 4px solid var(--midnight); box-shadow: var(--shadow-lg); text-align: left; }
+        .story-box p { font-size: 1.15rem; line-height: 1.8; margin: 0 0 20px 0; color: var(--text-main); }
+        .story-box p:last-child { margin-bottom: 0; }
+        
+        .full-story { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
+        .read-more-btn { background: none; border: none; color: var(--gold); font-family: 'Inter', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 10px 0; transition: color 0.3s; font-size: 0.9rem; }
+        .read-more-btn:hover { color: var(--midnight); }
+
+        blockquote { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--midnight); border-left: 4px solid var(--gold); margin: 30px 0; padding-left: 20px; font-style: italic; line-height: 1.5; }
+
+        .foundation-section { max-width: 1000px; margin: 0 auto 80px; padding: 0 20px; }
+        .section-title { font-family: 'Playfair Display', serif; color: var(--midnight); font-size: 2.2rem; text-align: center; margin-bottom: 50px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+        
+        .info-card { background: var(--white); padding: 40px 30px; border-radius: 12px; box-shadow: var(--shadow-sm); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .info-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background-color: var(--gold); transition: width 0.3s ease; }
+        .info-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .info-card:hover::before { width: 6px; }
+        .info-card h3 { font-family: 'Playfair Display', serif; color: var(--midnight); font-size: 1.5rem; margin: 0 0 8px 0; }
+        .info-meta { color: var(--gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 20px; }
+        .info-card p { font-size: 1rem; line-height: 1.6; margin: 0; color: var(--text-muted); }
+
+        .academic-section { max-width: 1000px; margin: 0 auto 80px; padding: 0 20px; }
+        .academic-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .academic-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .academic-card { background: var(--white); padding: 25px; border-radius: 8px; box-shadow: var(--shadow-sm); border-left: 4px solid var(--gold); }
+        .academic-card h4 { font-family: 'Playfair Display', serif; color: var(--midnight); font-size: 1.2rem; margin: 0 0 5px 0; }
+        .academic-card p { margin: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.4; }
+        .academic-card .date { color: var(--gold); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 4px; }
+
+        footer { background-color: var(--midnight); color: #8892b0; text-align: center; padding: 40px 20px; font-size: 0.85rem; letter-spacing: 1px; margin-top: auto; }
+        @media (max-width: 600px) { nav { gap: 15px; padding: 15px; } header h1 { font-size: 2.2rem; } .story-box { padding: 30px 20px; } .header-actions { flex-direction: column; padding: 0 20px; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="active">My Mission</a>
+        <a href="resources.html">Community Resources</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <header class="animate-up">
+        <div class="logo-text">Ram San</div>
+        <h1>Julio Ramirez Sanchez</h1>
+        <div class="header-degree">Dallas College Student | Bachelor of Applied Science in Management</div>
+        <p class="subtitle">Community Advocate & Student Success Specialist</p>
+        
+        <div class="header-actions">
+            <a href="Resume.pdf" target="_blank" rel="noopener noreferrer" class="action-btn-primary">Download Resume &darr;</a>
+            <a href="https://linkedin.com/in/julio-ramirez-sanchez-a61868402" target="_blank" rel="noopener noreferrer" class="action-btn-secondary">View LinkedIn Profile &rarr;</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="story-box animate-up delay-1">
+            <p>I believe a strong support system is the foundation for a stable life. My career has been shaped by a mix of direct patient care and client support.</p>
+            
+            <p>During my time as a Patient Care Technician on a hospital trauma unit, the gaps in our community's safety net became impossible to ignore. We treated seniors for accidental falls, only to find painful conditions they had ignored for far too long because they lacked resources. I saw that same struggle when helping stressed clients resolve complex financial disputes. It became clear that navigating the system to find help is often just as difficult as the struggles themselves.</p>
+
+            <blockquote>I didn't want to just wait for people to hit a crisis point in the ER before they got help. I wanted to build a bridge that gets them to the right resources much faster.</blockquote>
+            
+            <div id="extra-story" class="full-story">
+                <p>That realization completely shifted my focus. I decided to pivot toward education and community outreach because I see it as the best way to build long term stability for people.</p>
+                <p>Right now, I am completing my Bachelor of Applied Science in Management at Dallas College and I expect to graduate in August 2027. My main focus is on using my technical and leadership skills to build systems that actually work for our community. My goal is to be a reliable resource for student success programs and local families, making sure everyone has the tools they need to succeed.</p>
+            </div>
+            
+            <button id="readMoreBtn" class="read-more-btn" onclick="toggleStory()">Read Full Story &rarr;</button>
+        </div>
+
+        <div class="foundation-section animate-up delay-2">
+            <h2 class="section-title">What I Can Do For You</h2>
+            <div class="grid">
+                <div class="info-card">
+                    <h3>Program Coordination</h3>
+                    <div class="info-meta">Administrative Logic</div>
+                    <p>I handle technical support and daily operations to keep things running smoothly. I enjoy figuring out where processes get stuck and fixing them so teams can focus on their actual goals.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Advocacy & Case Support</h3>
+                    <div class="info-meta">Crisis Intervention</div>
+                    <p>I provided direct care and monitoring for patients in a high-stress trauma environment. I know how to handle crisis situations with patience and empathy while strictly following care protocols.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Client Support & Resolution</h3>
+                    <div class="info-meta">De-escalation & Leadership</div>
+                    <p>Leading a team in a fast-paced call center taught me how to manage complex account disputes. I know how to listen, calm a situation down, and find fair solutions while keeping sensitive data secure.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Resource Navigation</h3>
+                    <div class="info-meta">Community Focus</div>
+                    <p>I designed, coded, and launched a custom community database from scratch. It maps out food, housing, and educational resources by ZIP code in Dallas to make finding local aid as easy as possible.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="academic-section animate-up delay-2">
+            <h2 class="section-title">Academic Programs</h2>
+            <div class="academic-grid">
+                <div class="academic-card">
+                    <div class="date">Expected August 2027</div>
+                    <h4>Bachelor of Applied Science</h4>
+                    <p>Dallas College | Management</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">May 2024</div>
+                    <h4>Associate of Science</h4>
+                    <p>Dallas College | Liberal Sciences</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">October 2022</div>
+                    <h4>CE Skills Achievement</h4>
+                    <p>Dallas College | Patient Care Technician</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">May 2020</div>
+                    <h4>Associate of Applied Science</h4>
+                    <p>Dallas College | Personal Computer Support</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">May 2020</div>
+                    <h4>Certificate 2</h4>
+                    <p>Dallas College | Personal Computer Specialist</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">December 2019</div>
+                    <h4>Certificate 1</h4>
+                    <p>Dallas College | CIT - Help Desk</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">December 2019</div>
+                    <h4>Certificate 1</h4>
+                    <p>Dallas College | Personal Computer User</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">May 2019</div>
+                    <h4>Occupational Skill Achievement</h4>
+                    <p>Dallas College | CIT-Support Specialist I</p>
+                </div>
+                <div class="academic-card">
+                    <div class="date">May 2019</div>
+                    <h4>Certificate 1</h4>
+                    <p>Dallas College | CIT-Technology Support</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  <footer>
+    &copy; 2026 Julio Ramirez Sanchez &bull; Dallas, TX <br>
+    <a href="LICENSE" style="color: #8892b0; font-size: 0.7rem; text-decoration: none;">License</a> | 
+    <a href="CODE_OF_CONDUCT.md" style="color: #8892b0; font-size: 0.7rem; text-decoration: none;">Code of Conduct</a> | 
+    <a href="https://www.netlify.com" style="color: #8892b0; font-size: 0.7rem; text-decoration: none;">This site is powered by Netlify</a>
+</footer>
+
+    <script>
+        function toggleStory() {
+            const extraStory = document.getElementById('extra-story');
+            const btnText = document.getElementById('readMoreBtn');
+
+            if (extraStory.style.display === 'block') {
+                extraStory.style.display = 'none';
+                btnText.innerHTML = 'Read Full Story &rarr;';
+            } else {
+                extraStory.style.display = 'block';
+                btnText.innerHTML = 'Show Less &larr;';
+            }
+        }
+    </script>
+</body>
+</html>
